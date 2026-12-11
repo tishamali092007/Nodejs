@@ -28,17 +28,17 @@ A full stack authentication project built with **Node.js, Express.js, MongoDB an
 
 ```
 jwt-lab/
-│-- models/
-│   └── User.js
+│-- image/
 │-- middleware/
 │   └── auth.js
+│-- models/
+│   └── User.js
 │-- public/
 │   └── index.html
-│-- screenshots/
 │-- .env.example
 │-- .gitignore
-│-- server.js
 │-- package.json
+│-- server.js
 ```
 
 ## API Endpoints
@@ -88,16 +88,16 @@ Authorization: Bearer <your_token>
 ## Screenshots
 
 ### Registration
-![Registration](screenshots/registration.png)
+![Registration](image/registration%20image.png)
 
 ### Login
-![Login](screenshots/login.png)
+![Login](image/login%20image.png)
 
 ### Profile
-![Profile](screenshots/profile.png)
+![Profile](image/image-2.png)
 
 ### Logout
-![Logout](screenshots/logout.png)
+![Logout](image/logout%20image.png)
 
 ## Getting Started
 
@@ -109,14 +109,14 @@ Authorization: Bearer <your_token>
 ### Installation
 
 ```bash
-git clone https://github.com/tishamali092007/jwt-lab.git
-cd jwt-lab
+git clone https://github.com/tishamali092007/Nodejs.git
+cd Nodejs/jwt-lab
 npm install
 ```
 
 ### Environment variables
 
-Create a `.env` file in the root folder (see `.env.example`):
+Create a `.env` file inside the `jwt-lab` folder (see `.env.example`):
 
 ```
 PORT=5000
@@ -144,3 +144,11 @@ npm run dev
 2. `POST /api/login` and copy the token from the response.
 3. `GET /api/profile` with the header `Authorization: Bearer <token>`.
 4. Calling the profile route without a token returns `401 Unauthorized`.
+
+## Author
+
+**Tisha Mali**
+BCA Student, Surat, Gujarat
+
+- GitHub: [tishamali092007](https://github.com/tishamali092007)
+- LinkedIn: [Tisha Mali](https://www.linkedin.com/in/tisha-mali-18b193387)
