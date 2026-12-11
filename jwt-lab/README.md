@@ -148,7 +148,6 @@ npm run dev
 ## Author
 
 **Tisha Mali**
-BCA Student, Surat, Gujarat
 
 - GitHub: [tishamali092007](https://github.com/tishamali092007)
 - LinkedIn: [Tisha Mali](https://www.linkedin.com/in/tisha-mali-18b193387)
