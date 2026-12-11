@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JWT Authentication</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #14302d;
+      color: #2d2a32;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      height: 620px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Scenery */
+    .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .hero {
+      position: absolute;
+      top: 64px;
+      left: 56px;
+      max-width: 400px;
+      color: #ffffff;
+    }
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 44px;
+      line-height: 1.18;
+      font-weight: 700;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    }
+    .hero p { margin-top: 16px; font-size: 15px; font-weight: 300; letter-spacing: 0.3px; opacity: 0.95; }
+
+    /* Floating card */
+    .card {
+      position: absolute;
+      top: 50%;
+      right: 36px;
+      transform: translateY(-50%);
+      width: 390px;
+      max-height: calc(100% - 48px);
+      overflow-y: auto;
+      padding: 34px 32px;
+      border-radius: 22px;
+      background: #fff8f0;
+      box-shadow: 0 20px 50px rgba(20, 20, 40, 0.3);
+      animation: rise 0.7s ease both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(calc(-50% + 24px)); }
+      to { opacity: 1; transform: translateY(-50%); }
+    }
+
+    .card h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      text-align: center;
+      color: #23213a;
+      margin-bottom: 22px;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 600; color: #4a4558; margin-bottom: 6px; }
+    .input-wrap { position: relative; }
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #23213a;
+      background: #ffffff;
+      border: 1.5px solid #f0e4d6;
+      border-radius: 11px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .field input::placeholder { color: #b5adbd; }
+    .field input:focus { border-color: #ff8a65; box-shadow: 0 0 0 4px rgba(255, 138, 101, 0.18); }
+    .toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: none;
+      color: #e8613f;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px;
+      border: 0;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff8a65, #f0527a);
+      box-shadow: 0 10px 22px rgba(240, 82, 122, 0.32);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(240, 82, 122, 0.4); }
+    .btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+    .btn.soft { background: #f3e7d9; color: #4a4558; box-shadow: none; }
+    .btn.soft:hover { background: #ecdcc9; box-shadow: none; }
+    .btn.dark { background: #2d2a3e; box-shadow: 0 10px 22px rgba(45, 42, 62, 0.3); }
+    .row { display: flex; gap: 10px; margin-top: 6px; }
+    .row .btn { margin-top: 0; }
+
+    .switch { text-align: center; font-size: 12px; color: #6f6a7c; margin-top: 18px; }
+    .switch a { color: #e8613f; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .switch a:hover { text-decoration: underline; }
+
+    /* Profile */
+    .avatar {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff8a65, #f0527a);
+      box-shadow: 0 0 0 5px #ffe6d6;
+    }
+    .profile-name { text-align: center; font-family: "Playfair Display", serif; font-size: 22px; color: #23213a; }
+    .profile-email { text-align: center; font-size: 12.5px; color: #7b768a; margin: 3px 0 18px; }
+    .info { background: #ffffff; border: 1px solid #f0e4d6; border-radius: 12px; padding: 4px 14px; margin-bottom: 16px; }
+    .info div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 12.5px; }
+    .info div + div { border-top: 1px solid #f5ece0; }
+    .info span:first-child { color: #7b768a; }
+    .info span:last-child { font-weight: 600; text-align: right; word-break: break-all; }
+    .token-label { font-size: 11.5px; font-weight: 600; color: #4a4558; margin-bottom: 6px; }
+    .token {
+      font-family: Consolas, monospace;
+      font-size: 10.5px;
+      line-height: 1.6;
+      color: #b43f5f;
+      background: #ffeee6;
+      border-radius: 10px;
+      padding: 10px 12px;
+      max-height: 76px;
+      overflow: auto;
+      word-break: break-all;
+      margin-bottom: 14px;
+    }
+
+    /* Message */
+    .message { display: none; padding: 10px 13px; margin-bottom: 14px; border-radius: 10px; font-size: 12.5px; }
+    .message.show { display: block; }
+    .message.error { background: #ffe9e9; color: #b3261e; }
+    .message.success { background: #e4f6e8; color: #1f7a3a; }
+    .message.info { background: #e6f0ff; color: #2a55a8; }
+
+    .hidden { display: none; }
+
+    @media (max-width: 760px) {
+      .stage { height: auto; min-height: 640px; display: flex; align-items: center; justify-content: center; padding: 30px 16px; }
+      .hero { display: none; }
+      .card { position: relative; top: auto; right: auto; transform: none; animation: none; width: 100%; max-width: 390px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- Sunset hills scenery -->
+  <svg class="scene" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a3563"/>
+        <stop offset="0.45" stop-color="#b05f7f"/>
+        <stop offset="0.8" stop-color="#ff9e7a"/>
+        <stop offset="1" stop-color="#ffc59a"/>
+      </linearGradient>
+      <radialGradient id="glow">
+        <stop offset="0" stop-color="#fff1c9" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="#fff1c9" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1000" height="600" fill="url(#sky)"/>
+    <circle cx="330" cy="400" r="190" fill="url(#glow)"/>
+    <circle cx="330" cy="400" r="62" fill="#ffe7b8"/>
+    <g fill="#ffffff" opacity="0.8">
+      <circle cx="90" cy="40" r="1.6"/><circle cx="210" cy="90" r="1.2"/><circle cx="470" cy="50" r="1.8"/>
+      <circle cx="600" cy="110" r="1.2"/><circle cx="700" cy="40" r="1.5"/><circle cx="820" cy="95" r="1.2"/>
+      <circle cx="930" cy="45" r="1.7"/><circle cx="150" cy="170" r="1.1"/><circle cx="540" cy="180" r="1.3"/>
+    </g>
+    <path d="M0 410 Q 200 330 420 400 T 800 390 T 1000 370 V600 H0 Z" fill="#5f9088" opacity="0.95"/>
+    <path d="M0 460 Q 250 390 500 460 T 1000 440 V600 H0 Z" fill="#40756e"/>
+    <path d="M0 520 Q 300 455 600 515 T 1000 500 V600 H0 Z" fill="#285148"/>
+    <path d="M0 575 Q 260 540 520 575 T 1000 565 V600 H0 Z" fill="#183a33"/>
+  </svg>
+
+  <div class="hero">
+    <h1>Build something worth remembering.</h1>
+    <p id="heroSub">Login and pick up where you left off.</p>
+  </div>
+
+  <div class="card">
+    <div id="message" class="message"></div>
+
+    <!-- Login -->
+    <div id="loginView">
+      <h2>Welcome back</h2>
+      <form onsubmit="handleLogin(event)">
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrap">
+            <input id="loginPassword" type="password" placeholder="Enter your password" required>
+            <button type="button" class="toggle" onclick="togglePassword('loginPassword', this)">Show</button>
+          </div>
+        </div>
+        <button class="btn" id="loginBtn">Login</button>
+      </form>
+      <p class="switch">Don't have an account? <a onclick="showView('register')">Register</a></p>
+    </div>
+
+    <!-- Register -->
+    <div id="registerView" class="hidden">
+      <h2>Create your account</h2>
+      <form onsubmit="handleRegister(event)">
+        <div class="field">
+          <label for="regName">Full name</label>
+          <input id="regName" type="text" placeholder="Enter your full name" required>
+        </div>
+        <div class="field">
+          <label for="regEmail">Email address</label>
+          <input id="regEmail" type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <div class="input-wrap">
+            <input id="regPassword" type="password" placeholder="Minimum 6 characters" minlength="6" required>
+            <button type="button" class="toggle" onclick="togglePassword('regPassword', this)">Show</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="regConfirm">Confirm password</label>
+          <div class="input-wrap">
+            <input id="regConfirm" type="password" placeholder="Re-enter your password" required>
+            <button type="button" class="toggle" onclick="togglePassword('regConfirm', this)">Show</button>
+          </div>
+        </div>
+        <button class="btn" id="registerBtn">Create account</button>
+      </form>
+      <p class="switch">Already have an account? <a onclick="showView('login')">Login</a></p>
+    </div>
+
+    <!-- Profile -->
+    <div id="profileView" class="hidden">
+      <div class="avatar" id="avatar"></div>
+      <p class="profile-name" id="profileName"></p>
+      <p class="profile-email" id="profileEmail"></p>
+
+      <div class="info">
+        <div><span>User ID</span><span id="profileId"></span></div>
+        <div><span>Token validity</span><span>1 hour</span></div>
+      </div>
+
+      <p class="token-label">Your JWT token</p>
+      <div class="token" id="tokenText"></div>
+
+      <div class="row">
+        <button class="btn soft" type="button" onclick="copyToken()">Copy token</button>
+        <button class="btn dark" type="button" onclick="handleLogout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const API_URL = "/api";
+
+  const heroText = {
+    login: "Login and pick up where you left off.",
+    register: "Create an account and take the first step.",
+    profile: "You are logged in. Welcome home."
+  };
+
+  function showMessage(text, type) {
+    const box = document.getElementById("message");
+    box.textContent = text;
+    box.className = "message show " + type;
+    clearTimeout(showMessage.timer);
+    showMessage.timer = setTimeout(() => box.className = "message", 4000);
+  }
+
+  function showView(name) {
+    ["login", "register", "profile"].forEach(function (view) {
+      document.getElementById(view + "View").classList.toggle("hidden", view !== name);
+    });
+    document.getElementById("heroSub").textContent = heroText[name];
+  }
+
+  function togglePassword(id, button) {
+    const input = document.getElementById(id);
+    const hidden = input.type === "password";
+    input.type = hidden ? "text" : "password";
+    button.textContent = hidden ? "Hide" : "Show";
+  }
+
+  async function handleRegister(event) {
+    event.preventDefault();
+
+    const password = document.getElementById("regPassword").value;
+    const confirm = document.getElementById("regConfirm").value;
+    if (password !== confirm) {
+      showMessage("Passwords do not match", "error");
+      return;
+    }
+
+    const button = document.getElementById("registerBtn");
+    button.disabled = true;
+    button.textContent = "Please wait...";
+
+    try {
+      const response = await fetch(API_URL + "/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("regName").value.trim(),
+          email: document.getElementById("regEmail").value.trim(),
+          password: password
+        })
+      });
+      const data = await response.json();
+
+      if (response.ok) {
+        event.target.reset();
+        showView("login");
+        showMessage("Account created. You can login now.", "success");
+      } else {
+        showMessage(data.message, "error");
+      }
+    } catch (error) {
+      showMessage("Server not reachable", "error");
+    }
+
+    button.disabled = false;
+    button.textContent = "Create account";
+  }
+
+  async function handleLogin(event) {
+    event.preventDefault();
+    const button = document.getElementById("loginBtn");
+    button.disabled = true;
+    button.textContent = "Please wait...";
+
+    try {
+      const response = await fetch(API_URL + "/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: document.getElementById("loginEmail").value.trim(),
+          password: document.getElementById("loginPassword").value
+        })
+      });
+      const data = await response.json();
+
+      if (response.ok) {
+        localStorage.setItem("token", data.token);
+        event.target.reset();
+        await loadProfile();
+        showMessage("Login successful", "success");
+      } else {
+        showMessage(data.message, "error");
+      }
+    } catch (error) {
+      showMessage("Server not reachable", "error");
+    }
+
+    button.disabled = false;
+    button.textContent = "Login";
+  }
+
+  async function loadProfile() {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      showView("login");
+      return;
+    }
+
+    try {
+      const response = await fetch(API_URL + "/profile", {
+        headers: { Authorization: "Bearer " + token }
+      });
+      const data = await response.json();
+
+      if (response.ok) {
+        const user = data.user;
+        document.getElementById("avatar").textContent = user.name.charAt(0).toUpperCase();
+        document.getElementById("profileName").textContent = user.name;
+        document.getElementById("profileEmail").textContent = user.email;
+        document.getElementById("profileId").textContent = user._id;
+        document.getElementById("tokenText").textContent = token;
+        showView("profile");
+      } else {
+        localStorage.removeItem("token");
+        showView("login");
+        showMessage(data.message, "error");
+      }
+    } catch (error) {
+      showMessage("Server not reachable", "error");
+    }
+  }
+
+  function copyToken() {
+    navigator.clipboard.writeText(localStorage.getItem("token"))
+      .then(() => showMessage("Token copied", "info"));
+  }
+
+  function handleLogout() {
+    localStorage.removeItem("token");
+    showView("login");
+    showMessage("You have been logged out", "info");
+  }
+
+  loadProfile();
+</script>
+</body>
+</html>
