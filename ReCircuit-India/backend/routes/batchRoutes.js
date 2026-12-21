@@ -1,0 +1,10 @@
+const express = require("express");
+const router = express.Router();
+const { protect } = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
+const { getMyBatches, createBatch, updateBatchStatus } = require("../controllers/batchController");
+router.use(protect, authorizeRoles("provider"));
+router.get("/my", getMyBatches);
+router.post("/", createBatch);
+router.patch("/:id/status", updateBatchStatus);
+module.exports = router;

@@ -1,0 +1,10 @@
+const express = require("express");
+const router = express.Router();
+const { protect } = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
+const { getWallet, withdraw, getPayouts, settlePayout } = require("../controllers/walletController");
+router.get("/", protect, getWallet);
+router.post("/withdraw", protect, authorizeRoles("user"), withdraw);
+router.get("/admin", protect, authorizeRoles("admin"), getPayouts);
+router.patch("/admin/:id", protect, authorizeRoles("admin"), settlePayout);
+module.exports = router;
