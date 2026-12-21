@@ -111,13 +111,13 @@ All screenshots are stored in the `images` folder of this repository.
 
 <img src="./images/admin-side-iamge%201.png" width="100%" alt="Admin Dashboard 1">
 
-<img src="./images/admin-side-iamge%202.png" width="100%" alt="Admin Dashboard 2">
+<img src="./images/admin-side-image%202.png" width="100%" alt="Admin Dashboard 2">
 
-<img src="./images/admin-side-iamge%203.png" width="100%" alt="Admin Dashboard 3">
+<img src="./images/admin-side-image%203.png" width="100%" alt="Admin Dashboard 3">
 
-<img src="./images/admin-side-iamge%204.png" width="100%" alt="Admin Dashboard 4">
+<img src="./images/admin-side-image%204.png" width="100%" alt="Admin Dashboard 4">
 
-<img src="./images/admin-side-iamge%205.png" width="100%" alt="Admin Dashboard 5">
+<img src="./images/admin-side-image%205.png" width="100%" alt="Admin Dashboard 5">
 ### 👤 User / Client Dashboard
 
 ![Client Screen](./images/client%20side.png)
