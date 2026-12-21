@@ -109,15 +109,15 @@ All screenshots are stored in the `images` folder of this repository.
 
 ### 🛡️ Admin Dashboard
 
-![Admin Dashboard 1](./images/admin-side-iamge%201.png)
+![Admin Dashboard 1](images/admin-side-iamge%201.png)
 
-![Admin Dashboard 2](./images/admin-side-iamge%202.png)
+![Admin Dashboard 2](images/admin-side-iamge%202.png)
 
-![Admin Dashboard 3](./images/admin-side-iamge%203.png)
+![Admin Dashboard 3](images/admin-side-iamge%203.png)
 
-![Admin Dashboard 4](./images/admin-side-iamge%204.png)
+![Admin Dashboard 4](images/admin-side-iamge%204.png)
 
-![Admin Dashboard 5](./images/admin-side-iamge%205.png)
+![Admin Dashboard 5](images/admin-side-iamge%205.png)
 
 ### 👤 User / Client Dashboard
 
