@@ -107,18 +107,17 @@ The platform provides separate dashboards for Users, Admins, Collectors, and Rec
 
 All screenshots are stored in the `images` folder of this repository.
 
-### 🛡️ Admin Dashboard
+## 🛡️ Admin Dashboard
 
-![Admin Dashboard 1](images/admin-side-iamge%201.png)
+<img src="./images/admin-side-iamge%201.png" width="100%" alt="Admin Dashboard 1">
 
-![Admin Dashboard 2](images/admin-side-iamge%202.png)
+<img src="./images/admin-side-iamge%202.png" width="100%" alt="Admin Dashboard 2">
 
-![Admin Dashboard 3](images/admin-side-iamge%203.png)
+<img src="./images/admin-side-iamge%203.png" width="100%" alt="Admin Dashboard 3">
 
-![Admin Dashboard 4](images/admin-side-iamge%204.png)
+<img src="./images/admin-side-iamge%204.png" width="100%" alt="Admin Dashboard 4">
 
-![Admin Dashboard 5](images/admin-side-iamge%205.png)
-
+<img src="./images/admin-side-iamge%205.png" width="100%" alt="Admin Dashboard 5">
 ### 👤 User / Client Dashboard
 
 ![Client Screen](./images/client%20side.png)
